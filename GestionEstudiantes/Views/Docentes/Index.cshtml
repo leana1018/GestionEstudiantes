@@ -1,0 +1,46 @@
+@model IEnumerable<GestionEstudiantes.Models.Docente>
+
+@{
+    ViewData["Title"] = "Docentes";
+}
+
+<h1>Docentes</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+            <th>@Html.DisplayNameFor(model => model.Correo)</th>
+            <th>@Html.DisplayNameFor(model => model.Especialidad)</th>
+            <th>Asignaturas</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+            <td>@Html.DisplayFor(modelItem => item.Correo)</td>
+            <td>@Html.DisplayFor(modelItem => item.Especialidad)</td>
+            <td>
+                @if (item.Asignaturas != null && item.Asignaturas.Any())
+                {
+                    @string.Join(", ", item.Asignaturas.Select(a => a.Nombre))
+                }
+                else
+                {
+                    <span class="text-muted">Sin asignaturas</span>
+                }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

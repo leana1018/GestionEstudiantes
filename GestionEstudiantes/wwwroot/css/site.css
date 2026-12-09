@@ -1,0 +1,25 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: #f8f9fa;
+}
+
+.table {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+}
+
+    .table thead {
+        background-color: #e9ecef;
+    }

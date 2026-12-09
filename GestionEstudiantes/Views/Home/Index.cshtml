@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-5">Sistema de Gestión Universitaria</h1>
+    <p class="text-muted">Administración de estudiantes, docentes y asignaturas.</p>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Estudiantes</h5>
+                <p class="card-text">Registrar, consultar, editar y eliminar estudiantes.</p>
+                <a asp-controller="Estudiantes" asp-action="Index" class="btn btn-primary">Ver Estudiantes</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Docentes</h5>
+                <p class="card-text">Administrar docentes y ver sus asignaturas a cargo.</p>
+                <a asp-controller="Docentes" asp-action="Index" class="btn btn-primary">Ver Docentes</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Asignaturas</h5>
+                <p class="card-text">Gestionar materias, créditos y docente asignado.</p>
+                <a asp-controller="Asignaturas" asp-action="Index" class="btn btn-primary">Ver Asignaturas</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+﻿@model GestionEstudiantes.Models.Estudiante
+
+@{
+    ViewData["Title"] = "Detalles del estudiante";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Detalles del estudiante</h1>
+        <p>Consulta la información registrada para este estudiante.</p>
+    </div>
+</div>
+
+<div class="content-card form-card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="detail-label">@Html.DisplayNameFor(model => model.Nombre)</div>
+                <div class="detail-value">@Html.DisplayFor(model => model.Nombre)</div>
+            </div>
+            <div class="col-sm-6">
+                <div class="detail-label">@Html.DisplayNameFor(model => model.Correo)</div>
+                <div class="detail-value">@Html.DisplayFor(model => model.Correo)</div>
+            </div>
+            <div class="col-12">
+                <div class="detail-label">@Html.DisplayNameFor(model => model.Carrera)</div>
+                <div class="detail-value"><span class="career-badge">@Html.DisplayFor(model => model.Carrera)</span></div>
+            </div>
+        </div>
+
+        <hr class="my-4" />
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Editar</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+        </div>
+    </div>
+</div>

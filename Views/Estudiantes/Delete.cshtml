@@ -1,0 +1,42 @@
+﻿@model GestionEstudiantes.Models.Estudiante
+
+@{
+    ViewData["Title"] = "Eliminar estudiante";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Eliminar estudiante</h1>
+        <p>Confirma si deseas eliminar este registro. Esta acción no se puede deshacer.</p>
+    </div>
+</div>
+
+<div class="content-card form-card">
+    <div class="card-body">
+        <div class="alert alert-warning" role="alert">
+            Estás a punto de eliminar el registro de <strong>@Model.Nombre</strong>.
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="detail-label">@Html.DisplayNameFor(model => model.Nombre)</div>
+                <div class="detail-value">@Html.DisplayFor(model => model.Nombre)</div>
+            </div>
+            <div class="col-sm-6">
+                <div class="detail-label">@Html.DisplayNameFor(model => model.Correo)</div>
+                <div class="detail-value">@Html.DisplayFor(model => model.Correo)</div>
+            </div>
+            <div class="col-12">
+                <div class="detail-label">@Html.DisplayNameFor(model => model.Carrera)</div>
+                <div class="detail-value"><span class="career-badge">@Html.DisplayFor(model => model.Carrera)</span></div>
+            </div>
+        </div>
+
+        <hr class="my-4" />
+        <form asp-action="Delete" class="d-flex gap-2">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero mb-4">
+    <span class="hero-badge">Sistema académico</span>
+    <h1>Gestión de Estudiantes</h1>
+    <p>
+        Administra el registro de estudiantes de forma clara y ordenada. 
+        Desde este módulo puedes crear, consultar, editar y eliminar información almacenada en SQL Server.
+    </p>
+    <div class="d-flex gap-2 flex-wrap">
+        <a asp-controller="Estudiantes" asp-action="Index" class="btn btn-primary">Ver estudiantes</a>
+        <a asp-controller="Estudiantes" asp-action="Create" class="btn btn-outline-secondary">Registrar nuevo</a>
+    </div>
+</section>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">1</div>
+            <h3>Registro</h3>
+            <p>Ingresa nuevos estudiantes con su nombre, correo y carrera mediante un formulario validado.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">2</div>
+            <h3>Consulta</h3>
+            <p>Visualiza el listado completo de estudiantes almacenados en la base de datos en una tabla clara.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">3</div>
+            <h3>Actualización</h3>
+            <p>Edita o elimina registros cuando sea necesario, manteniendo la información siempre al día.</p>
+        </div>
+    </div>
+</div>

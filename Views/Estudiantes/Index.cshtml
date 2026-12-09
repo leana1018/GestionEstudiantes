@@ -1,0 +1,55 @@
+﻿@model IEnumerable<GestionEstudiantes.Models.Estudiante>
+
+@{
+    ViewData["Title"] = "Estudiantes";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Estudiantes</h1>
+        <p>Administra los registros de estudiantes registrados en el sistema.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Nuevo estudiante</a>
+</div>
+
+<div class="content-card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <h3>No hay estudiantes registrados</h3>
+            <p class="mb-3">Comienza agregando el primer estudiante al sistema.</p>
+            <a asp-action="Create" class="btn btn-primary">Registrar estudiante</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                        <th>@Html.DisplayNameFor(model => model.Correo)</th>
+                        <th>@Html.DisplayNameFor(model => model.Carrera)</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model) {
+                    <tr>
+                        <td class="student-name">@Html.DisplayFor(modelItem => item.Nombre)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Correo)</td>
+                        <td><span class="career-badge">@Html.DisplayFor(modelItem => item.Carrera)</span></td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-2 flex-wrap justify-content-end">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action btn-action-edit">Editar</a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn-action btn-action-details">Detalles</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action btn-action-delete">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
